@@ -1,0 +1,7 @@
+# One-Pass Byte IBAN Mod-97
+
+Entry for [Fastest Bulk IBAN Checksum Validator in Node](https://make.fun/bounty/u-bryanphan-fastest-bulk-iban-checksum-validator-in-689658c9) on make.fun: `main.ts` reads candidate IBANs, one per line, from `/input/<id>.in` and writes `<CC> VALID` or `<CC> INVALID` (or `XX INVALID` when the first two non-space characters are not both ASCII letters) per line to `/output/<id>.out`. It makes a single pass over the input bytes: spaces are skipped and a-z is upper-cased inline, the pattern (two letters, two check digits, then alphanumerics, 15-34 characters) is checked position by position, and the ISO 13616 mod-97 checksum is accumulated over the body while the first four characters are held as a small head value, so the rearranged remainder is `(body * 27 + head) mod 97` at end of line. The running remainder is reduced past 10^7 to stay a small integer, checksum work stops once a line is already known invalid, and answers go into one preallocated output buffer — no BigInt, no regular expressions, no per-line string allocations.
+
+![make.fun bounty](https://make.fun/badge/u-bryanphan-fastest-bulk-iban-checksum-validator-in-689658c9.svg)
+![rank](https://make.fun/badge/u-bryanphan-fastest-bulk-iban-checksum-validator-in-689658c9/Wanxt27/u-bryanphan-fastest-bulk-iban-checksum-validator-in-689658c9-entry/rank.svg)
+![reward](https://make.fun/badge/u-bryanphan-fastest-bulk-iban-checksum-validator-in-689658c9/Wanxt27/u-bryanphan-fastest-bulk-iban-checksum-validator-in-689658c9-entry/reward.svg)
